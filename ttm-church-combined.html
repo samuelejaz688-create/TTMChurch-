@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTM Church | God is Great</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;700;800&family=Outfit:wght@300;400;600;800&family=Philosopher:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { --navy:#0a192f; --gold:#fbbf24; --church-gold:#D4AF37; --space-black:#050508; }
+        html.lenis{height:auto}
+        .lenis.lenis-smooth{scroll-behavior:auto}
+        .lenis.lenis-stopped{overflow:hidden}
+        body{font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
+        .font-serif{font-family:'Playfair Display',serif}
+        .font-serif-ttm{font-family:'Philosopher',sans-serif}
+        .hero-gradient{background:linear-gradient(to bottom,rgba(10,25,47,0.9) 0%,rgba(10,25,47,0.5) 50%,#fcfcfc 100%)}
+        .gold-glow{text-shadow:0 0 20px rgba(251,191,36,0.4)}
+        .float-anim{animation:float 4s ease-in-out infinite;will-change:transform}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+        .youth-gradient{background:linear-gradient(135deg,#0a192f 0%,#1e3a8a 100%)}
+        .nav-scrolled{background:rgba(255,255,255,0.9)!important;padding-top:0.5rem!important;padding-bottom:0.5rem!important;box-shadow:0 10px 30px -10px rgba(0,0,0,0.1)}
+
+        /* Page system */
+        .page{display:none;padding-bottom:80px}
+        .page.active{display:block}
+
+        /* Bottom Tab Bar */
+        #bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(10,25,47,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(251,191,36,0.2);display:flex;height:68px}
+        .tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.4);transition:all 0.25s;font-size:9px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;font-family:'Plus Jakarta Sans',sans-serif;padding:0}
+        .tab-btn.active{color:#fbbf24}
+        .tab-btn svg{width:22px;height:22px;transition:transform 0.25s}
+        .tab-btn.active svg{transform:translateY(-2px)}
+        .tab-indicator{position:absolute;top:0;height:2px;background:#fbbf24;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);border-radius:0 0 4px 4px}
+
+        /* Donation styles */
+        .gold-text{background:linear-gradient(to right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
+        .gold-bg{background:linear-gradient(135deg,#bf953f 0%,#fcf6ba 45%,#b38728 100%)}
+        .premium-card{background:rgba(10,15,25,0.95);backdrop-filter:blur(15px);border:1px solid rgba(191,149,63,0.3);box-shadow:0 20px 50px -12px rgba(0,0,0,0.8)}
+        .animate-royal{animation:royalFade 0.8s cubic-bezier(0.4,0,0.2,1) forwards}
+        @keyframes royalFade{from{opacity:0;transform:scale(0.95) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+        .whatsapp-btn{background-color:#25D366;box-shadow:0 10px 20px -5px rgba(37,211,102,0.4)}
+        .church-border{border:2px solid transparent;background-image:linear-gradient(#030507,#030507),linear-gradient(to right,#bf953f,#fcf6ba,#aa771c);background-origin:border-box;background-clip:padding-box,border-box}
+
+        /* Studio styles */
+        #star-field{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:radial-gradient(circle at center,#101020 0%,#050508 100%)}
+        .glass-panel{background:rgba(255,255,255,0.02);backdrop-filter:blur(20px);border:1px solid rgba(212,175,55,0.15);border-radius:clamp(1rem,5vw,2.5rem)}
+        .gold-gradient{background:linear-gradient(to right,#f8e4a0,#d4af37,#b8860b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .btn-ttm{background:linear-gradient(135deg,#f1d279 0%,#d4af37 100%);color:#000;font-weight:800;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 10px 30px rgba(212,175,55,0.3);display:inline-flex;align-items:center;justify-content:center}
+        .btn-ttm:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 20px 40px rgba(212,175,55,0.5)}
+        .mockup-wrapper{position:relative;width:min(90%,280px);aspect-ratio:9/19;margin:auto}
+        .mockup-frame{position:absolute;inset:0;padding:8px;background:#111;border-radius:40px;border:3px solid #333;box-shadow:0 0 100px rgba(212,175,55,0.15)}
+        .screen-content{width:100%;height:100%;border-radius:32px;overflow:hidden;position:relative}
+        .slider-track{display:flex;width:100%;height:100%;transition:transform 0.8s ease-in-out}
+        .slide{min-width:100%;height:100%}
+        .slide img{width:100%;height:100%;object-fit:cover}
+        .grid-dashboard{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
+        @media(min-width:1024px){.grid-dashboard{grid-template-columns:1.1fr 0.9fr;gap:6rem}}
+        .reveal{opacity:0;transform:translateY(20px);transition:all 0.8s ease-out}
+        .reveal.active{opacity:1;transform:translateY(0)}
+        .floating{animation:floatStudio 5s ease-in-out infinite}
+        @keyframes floatStudio{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:transparent}
+        ::-webkit-scrollbar-thumb{background:#d4af37;border-radius:10px}
+
+        /* Studio page bg */
+        #page-studio{background-color:#050508;color:#fff;font-family:'Outfit',sans-serif}
+        #page-donate{background-color:#030507;color:#e2e8f0;font-family:'Inter',sans-serif}
+    </style>
+</head>
+<body class="bg-[#fcfcfc] text-[#1a1a1a]">
+
+<!-- ===================== PAGE 1: CHURCH (HOME) ===================== -->
+<div id="page-home" class="page active">
+
+    <nav id="navbar" class="fixed w-full z-[100] bg-white/40 backdrop-blur-xl border-b border-amber-100 transition-all duration-500 ease-in-out">
+        <div class="max-w-7xl mx-auto px-6 h-20 md:h-24 flex justify-between items-center transition-all duration-500">
+            <div class="flex items-center gap-4">
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-amber-400 rounded-full blur opacity-20 group-hover:opacity-40 transition-all"></div>
+                    <img src="https://i.ibb.co/Vcc76TY0/FB-IMG-1769278643827.jpg" class="w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-amber-400 relative z-10 object-cover" alt="TTM Logo">
+                </div>
+                <div class="hidden sm:block">
+                    <h1 class="text-xl font-serif font-black tracking-tight text-[#0a192f] leading-none uppercase">TTM CHURCH</h1>
+                    <p class="text-[8px] tracking-[0.3em] font-bold text-amber-600 uppercase">Transforming Truth Ministry</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#home" class="text-xs font-extrabold uppercase tracking-widest text-[#0a192f]/60 hover:text-amber-600 transition-all">Home</a>
+                <a href="#leadership" class="text-xs font-extrabold uppercase tracking-widest text-[#0a192f]/60 hover:text-amber-600 transition-all">Leadership</a>
+                <a href="#youth" class="text-xs font-extrabold uppercase tracking-widest text-[#0a192f]/60 hover:text-amber-600 transition-all">Youth</a>
+                <a href="https://chat.whatsapp.com/C2axR5ZXrEZCk72vqVkkIe" target="_blank" class="bg-[#0a192f] text-white px-8 py-3 rounded-full text-xs font-black tracking-widest hover:shadow-xl hover:bg-amber-500 transition-all uppercase">Join Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="hero-gradient absolute inset-0 z-10"></div>
+            <img src="https://i.ibb.co/B5KfCrG9/Screenshot-20260124-230837.png" class="w-full h-full object-cover scale-105" alt="Church Building">
+        </div>
+        <div class="relative z-20 text-center px-6 max-w-5xl">
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 px-8 py-4 rounded-full text-amber-400 text-lg md:text-2xl font-serif italic font-bold tracking-[0.2em] uppercase mb-8 shadow-2xl float-anim">✨ God is Great ✨</div>
+            <h1 class="text-5xl md:text-[9rem] font-serif font-black text-white leading-[0.85] mb-6 tracking-tighter drop-shadow-2xl" data-aos="zoom-out" data-aos-duration="1200">Divine <br><span class="text-amber-400 italic gold-glow">Grace</span></h1>
+            <p class="text-blue-100 text-base md:text-2xl font-light tracking-wide max-w-2xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="400">Welcome to <span class="font-bold text-white uppercase tracking-widest text-sm md:text-base">Transforming Truth Ministry</span>. Experience divine elevation through faith.</p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center" data-aos="fade-up" data-aos-delay="600">
+                <a href="#contact" class="bg-amber-400 text-[#0a192f] px-10 md:px-12 py-5 md:py-6 rounded-2xl font-black text-base md:text-lg tracking-widest uppercase shadow-2xl hover:scale-105 transition-transform active:scale-95">Register Now</a>
+                <a href="https://chat.whatsapp.com/C2axR5ZXrEZCk72vqVkkIe" target="_blank" class="text-white font-bold tracking-widest uppercase hover:text-amber-400 transition-all flex items-center gap-3">Watch Live<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="leadership" class="py-24 md:py-32 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <p class="text-amber-600 font-bold tracking-[0.4em] text-[10px] md:text-xs uppercase mb-4">God's Chosen Servants</p>
+                <h2 class="text-4xl md:text-7xl font-serif font-black text-[#0a192f] tracking-tighter italic">Spiritual Mantles</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10 md:gap-16 lg:gap-32">
+                <div class="group relative" data-aos="fade-right">
+                    <div class="relative aspect-[3/4] rounded-[2.5rem] md:rounded-[4rem] overflow-hidden shadow-2xl border-[10px] md:border-[16px] border-[#f8f8f8]">
+                        <img src="https://i.ibb.co/C3pgVY1g/FB-IMG-1769278494739.jpg" class="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" alt="Saleema Bhatti">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a192f] via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-90"></div>
+                        <div class="absolute bottom-8 md:bottom-12 left-8 md:left-10 right-8 md:right-10 text-white">
+                            <h3 class="text-3xl md:text-4xl font-serif font-black mb-2">Saleema Bhatti</h3>
+                            <div class="w-12 h-1 bg-amber-400 mb-4 transition-all duration-500 group-hover:w-full"></div>
+                            <p class="text-amber-400 font-black tracking-[0.2em] text-[10px] uppercase">Visionary Founder</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative" data-aos="fade-left">
+                    <div class="relative aspect-[3/4] rounded-[2.5rem] md:rounded-[4rem] overflow-hidden shadow-2xl border-[10px] md:border-[16px] border-[#f8f8f8]">
+                        <img src="https://i.ibb.co/Psm0ftPf/FB-IMG-1769278361471.jpg" class="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" alt="Pastor Shahbaz">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a192f] via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-90"></div>
+                        <div class="absolute bottom-8 md:bottom-12 left-8 md:left-10 right-8 md:right-10 text-white">
+                            <h3 class="text-3xl md:text-4xl font-serif font-black mb-2">Pastor Shahbaz</h3>
+                            <div class="w-12 h-1 bg-amber-400 mb-4 transition-all duration-500 group-hover:w-full"></div>
+                            <p class="text-amber-400 font-black tracking-[0.2em] text-[10px] uppercase">Presiding Pastor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="youth" class="py-24 md:py-32 youth-gradient text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber-400/10 rounded-full blur-[100px] -mr-48 -mt-48"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <div class="inline-block px-4 py-1 border border-amber-400/50 rounded-full text-amber-400 text-[10px] font-black uppercase tracking-[0.4em] mb-6">Generation of Fire</div>
+                    <h2 class="text-5xl md:text-8xl font-serif font-black mb-8 leading-none italic tracking-tighter">Youth <br><span class="text-amber-400">Meeting</span></h2>
+                    <p class="text-blue-100/70 text-lg md:text-xl mb-10 leading-relaxed max-w-md">Empowering the next generation to lead with truth, power, and the Holy Spirit.</p>
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-center gap-6">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-amber-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black uppercase tracking-widest text-amber-400">Weekly Gatherings</p>
+                                <p class="text-lg font-bold">Saturday @ 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://chat.whatsapp.com/C2axR5ZXrEZCk72vqVkkIe" target="_blank" class="inline-flex items-center gap-4 bg-white text-[#0a192f] px-10 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-amber-400 transition-all hover:shadow-2xl">Join the Youth Group</a>
+                </div>
+                <div class="relative mt-12 lg:mt-0" data-aos="fade-left">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://i.ibb.co/tMzzHHn2/IMG-20260113-WA0043.jpg" class="w-full h-64 md:h-80 object-cover rounded-[2rem] md:rounded-[3rem] border-4 border-white/10 transform -rotate-3 hover:rotate-0 transition-transform duration-500 shadow-2xl" alt="Youth Event">
+                        <img src="https://i.ibb.co/1t8cwVmb/IMG-20260113-WA0044.jpg" class="w-full h-64 md:h-80 object-cover rounded-[2rem] md:rounded-[3rem] border-4 border-white/10 transform rotate-3 hover:rotate-0 transition-transform duration-500 mt-12 shadow-2xl" alt="Youth Spirit">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 md:py-32 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div data-aos="fade-right">
+                <div class="text-amber-500 mb-8"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 md:h-16 md:w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
+                <h2 class="text-4xl md:text-6xl font-serif font-black text-[#0a192f] leading-none mb-8 tracking-tighter italic">Enter the <br>Congregation</h2>
+                <p class="text-slate-500 text-lg md:text-xl font-medium mb-12 italic">The system automatically connects you to our spiritual helpline upon submission.</p>
+                <div class="grid sm:grid-cols-2 gap-4 text-[#0a192f]">
+                    <div class="bg-slate-50 p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-[10px] font-black uppercase tracking-widest opacity-50 mb-2">WhatsApp</p>
+                        <p class="text-xl font-black">0310 1492351</p>
+                    </div>
+                    <div class="bg-slate-50 p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-[10px] font-black uppercase tracking-widest opacity-50 mb-2">Email</p>
+                        <p class="text-sm font-black uppercase truncate italic">TTMinistry@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-[#0a192f] p-8 md:p-16 rounded-[2.5rem] md:rounded-[4rem] shadow-2xl relative" data-aos="fade-up">
+                <form id="whatsappForm" class="space-y-6 relative z-10">
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-amber-400 uppercase tracking-widest ml-2">Your Name</label>
+                        <input type="text" id="name" required class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 md:p-6 text-white outline-none focus:border-amber-400 transition-all font-bold" placeholder="E.g. John Doe">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-amber-400 uppercase tracking-widest ml-2">Phone</label>
+                        <input type="tel" id="phone" required class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 md:p-6 text-white outline-none focus:border-amber-400 transition-all font-bold" placeholder="03xx xxxxxxx">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-amber-400 uppercase tracking-widest ml-2">Request</label>
+                        <textarea id="message" rows="3" class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 md:p-6 text-white outline-none focus:border-amber-400 transition-all font-bold resize-none" placeholder="Prayer request..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-400 text-[#0a192f] py-5 md:py-6 rounded-3xl font-black text-lg md:text-xl uppercase tracking-widest shadow-2xl hover:scale-[1.02] transition-all active:scale-95">Submit Request</button>
+                    <p id="status" class="text-center text-amber-400 text-xs font-bold uppercase tracking-widest hidden mt-4 animate-pulse">Redirecting to WhatsApp...</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-50 pt-24 pb-28 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <img src="https://i.ibb.co/Vcc76TY0/FB-IMG-1769278643827.jpg" class="w-20 h-20 md:w-24 md:h-24 rounded-full border-2 border-amber-400 mx-auto mb-8 shadow-xl object-cover" alt="Footer Logo">
+            <h2 class="text-3xl md:text-4xl font-serif font-black text-[#0a192f] mb-2 uppercase italic tracking-tighter">Transforming Truth Ministry</h2>
+            <p class="text-slate-400 font-bold uppercase tracking-[0.5em] text-[10px] mb-12">The Light of the World</p>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-12 border-t border-slate-200 text-[9px] font-black text-slate-400 tracking-[0.3em] uppercase">
+                <p>© 2026 TTM CHURCH GLOBAL</p>
+                <p>Designed by Jozaf Ijaz</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- ===================== PAGE 2: DONATION ===================== -->
+<div id="page-donate" class="page">
+    <div id="root-donate"></div>
+</div>
+
+<!-- ===================== PAGE 3: STUDIO ===================== -->
+<div id="page-studio" class="page">
+    <div id="star-field"></div>
+
+    <nav class="fixed w-full z-50 p-4 md:p-6" style="position:sticky;top:0">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass-panel px-6 py-3 md:px-8 md:py-4">
+            <div class="flex items-center gap-2 md:gap-3">
+                <i class="fa-solid fa-church text-xl md:text-2xl text-[#d4af37]"></i>
+                <div class="leading-none">
+                    <span class="block font-black text-lg md:text-xl tracking-tighter gold-gradient">TTM STUDIO</span>
+                    <span class="text-[8px] uppercase tracking-[0.2em] text-gray-500 font-bold">Organization & Help</span>
+                </div>
+            </div>
+            <a href="BIBLE study (4).apk" download class="btn-ttm px-5 py-2 md:px-8 md:py-2.5 rounded-full text-xs md:text-sm">MANAGE APK</a>
+        </div>
+    </nav>
+
+    <main class="min-h-screen flex items-center pt-10 pb-16 px-6">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="grid-dashboard">
+                <div class="reveal active space-y-6 md:space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-500 text-[10px] md:text-xs font-bold uppercase tracking-widest">
+                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse"></span>
+                        Proper Child Assistance
+                    </div>
+                    <h1 class="text-5xl md:text-6xl lg:text-8xl font-serif-ttm leading-[1]">TTM Studio <br class="hidden lg:block"/><span class="gold-gradient">Organization</span></h1>
+                    <p class="text-base md:text-xl text-gray-400 leading-relaxed max-w-xl mx-auto lg:mx-0">Welcome to TTM Studio. We specialize in building moral foundations through our Bible Study dashboard. Providing full assistance and 30+ word descriptions for proper child learning.</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="BIBLE study (4).apk" download class="btn-ttm w-full sm:w-auto px-10 py-5 rounded-2xl text-xl gap-4">
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
+                            Get Bible Study APK
+                        </a>
+                        <div class="flex flex-col text-left">
+                            <span class="text-xs text-gray-500 uppercase font-bold tracking-widest">Studio Build</span>
+                            <span class="text-sm gold-gradient font-bold">Version 1.4.0</span>
+                        </div>
+                    </div>
+                    <div class="pt-10 flex flex-wrap justify-center lg:justify-start gap-4 border-t border-white/5">
+                        <div class="px-6 py-3 glass-panel"><i class="fa-solid fa-heart text-yellow-500 mr-2"></i><span class="text-sm font-bold">30+ Moral Words</span></div>
+                        <div class="px-6 py-3 glass-panel"><i class="fa-solid fa-child text-yellow-500 mr-2"></i><span class="text-sm font-bold">Proper Help</span></div>
+                    </div>
+                </div>
+                <div class="reveal flex justify-center items-center relative py-12 lg:py-0" style="transition-delay:0.2s">
+                    <div class="mockup-wrapper floating">
+                        <div class="absolute -inset-16 bg-yellow-500/10 blur-[80px] rounded-full"></div>
+                        <div class="mockup-frame">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-7 bg-[#1a1a1a] rounded-b-3xl z-30 flex items-center justify-center"><div class="w-10 h-1 bg-[#222] rounded-full"></div></div>
+                            <div class="screen-content">
+                                <div class="slider-track" id="autoSlider">
+                                    <div class="slide"><img src="https://i.ibb.co/Xf1msHG9/Screenshot-20260416-100850.png" alt="S1"></div>
+                                    <div class="slide"><img src="https://i.ibb.co/sd1K0hRh/Screenshot-20260416-100853.png" alt="S2"></div>
+                                    <div class="slide"><img src="https://i.ibb.co/TqLBdvzm/Screenshot-20260416-100902.png" alt="S3"></div>
+                                    <div class="slide"><img src="https://i.ibb.co/xPYgB9H/Screenshot-20260416-100917.png" alt="S4"></div>
+                                    <div class="slide"><img src="https://i.ibb.co/nH6WKkc/Screenshot-20260416-100920.png" alt="S5"></div>
+                                    <div class="slide"><img src="https://i.ibb.co/C3PQ4RG2/Screenshot-20260416-100929.jpg" alt="S6"></div>
+                                    <div class="slide"><img src="https://i.ibb.co/CKPjG8pg/Screenshot-20260416-100935.jpg" alt="S7"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            <div class="glass-panel p-10 reveal border-yellow-500/20">
+                <div class="w-14 h-14 btn-ttm rounded-2xl flex items-center justify-center text-2xl mb-8"><i class="fa-solid fa-sitemap"></i></div>
+                <h3 class="text-2xl font-serif-ttm mb-4 gold-gradient">TTM Studio Org</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Providing a professional and organized dashboard for digital ministry and biblical education.</p>
+            </div>
+            <div class="glass-panel p-10 reveal border-yellow-500/20" style="transition-delay:0.2s">
+                <div class="w-14 h-14 btn-ttm rounded-2xl flex items-center justify-center text-2xl mb-8"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <h3 class="text-2xl font-serif-ttm mb-4 gold-gradient">Proper Child Help</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Specifically tailored for young learners, offering clear explanations for divine words and concepts.</p>
+            </div>
+            <div class="glass-panel p-10 reveal border-yellow-500/20" style="transition-delay:0.4s">
+                <div class="w-14 h-14 btn-ttm rounded-2xl flex items-center justify-center text-2xl mb-8"><i class="fa-solid fa-book-open-reader"></i></div>
+                <h3 class="text-2xl font-serif-ttm mb-4 gold-gradient">30+ Bible Words</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">A massive studio-built database of words, meanings, and moral descriptions to guide the youth.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 border-t border-white/5 px-6 text-center lg:text-left pb-28">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <span class="text-2xl font-black gold-gradient tracking-tighter">TTM STUDIO</span>
+                <p class="text-gray-500 text-xs mt-2 uppercase tracking-[0.3em]">Managed Organization & Help</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-8 text-[11px] text-gray-500 uppercase font-bold tracking-widest">
+                <a href="#" class="hover:text-yellow-500 transition">Church Dashboard</a>
+                <a href="#" class="hover:text-yellow-500 transition">Studio Build</a>
+                <a href="#" class="hover:text-yellow-500 transition">Learning Help</a>
+            </div>
+            <div class="text-[10px] text-gray-600">&copy; 2024 TTM STUDIO. Proper Learning Solutions.</div>
+        </div>
+    </footer>
+</div>
+
+<!-- ===================== BOTTOM NAV ===================== -->
+<nav id="bottom-nav">
+    <div class="tab-indicator" id="tab-indicator"></div>
+    <button class="tab-btn active" data-page="home" id="tab-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Church
+    </button>
+    <button class="tab-btn" data-page="donate" id="tab-donate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        Donate
+    </button>
+    <button class="tab-btn" data-page="studio" id="tab-studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+        Get App
+    </button>
+</nav>
+
+<!-- Donation React App -->
+<script type="text/babel">
+    const { useState, useEffect } = React;
+    const DonateApp = () => {
+        const [step, setStep] = useState(1);
+        const [userDetails, setUserDetails] = useState({ name: '', phone: '' });
+        const [selectedPackage, setSelectedPackage] = useState(null);
+        const [customAmount, setCustomAmount] = useState("");
+        const [copiedText, setCopiedText] = useState("");
+        const MY_WHATSAPP = "923101492351";
+        const packages = [
+            { id:1, amount:100, title:"Bronze Blessing", desc:"TTM Outreach" },
+            { id:2, amount:200, title:"Silver Grace", desc:"Local Ministry" },
+            { id:3, amount:500, title:"Golden Faith", desc:"Church Expansion" },
+            { id:4, amount:1000, title:"Royal Tithe", desc:"Kingdom Impact" }
+        ];
+        const handleWhatsAppSend = () => {
+            const finalAmount = selectedPackage ? selectedPackage.amount : customAmount;
+            const packageTitle = selectedPackage ? selectedPackage.title : "Custom Donation";
+            const message = `*👑 TTM CHURCH DONATION 👑*%0A--------------------------------%0A*Donor Name:* ${userDetails.name}%0A*Mobile No:* ${userDetails.phone}%0A*Offering:* ${packageTitle}%0A*Amount:* Rs. ${finalAmount}%0A--------------------------------%0A_Sending screenshot for confirmation..._`;
+            window.open(`https://wa.me/${MY_WHATSAPP}?text=${message}`, '_blank');
+        };
+        const copyToClipboard = (text) => {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            setCopiedText(text);
+            setTimeout(() => setCopiedText(""), 2000);
+        };
+        useEffect(() => { if (window.lucide) window.lucide.createIcons(); }, [step, copiedText, selectedPackage]);
+        return (
+            <div className="min-h-screen flex flex-col items-center p-4 py-10 md:py-16">
+                <header className="text-center mb-12 animate-royal">
+                    <div className="flex justify-center mb-6">
+                        <div className="w-24 h-24 rounded-full church-border flex items-center justify-center shadow-2xl">
+                            <i data-lucide="cross" className="w-12 h-12 text-[#fcf6ba]"></i>
+                        </div>
+                    </div>
+                    <h1 className="text-5xl md:text-6xl font-black gold-text tracking-tighter mb-2" style={{fontFamily:'Playfair Display'}}>TTM CHURCH</h1>
+                    <p className="text-slate-500 text-[11px] tracking-[0.6em] uppercase font-black">Royal Donation Portal</p>
+                </header>
+                <div className="w-full max-w-md animate-royal" style={{animationDelay:'0.2s'}}>
+                    <div className="flex gap-2 mb-10 px-2">
+                        {[1,2,3].map(s=>(
+                            <div key={s} className={`h-1.5 flex-1 rounded-full transition-all duration-700 ${step>=s?'gold-bg shadow-[0_0_10px_rgba(191,149,63,0.5)]':'bg-slate-900'}`}></div>
+                        ))}
+                    </div>
+                    {step===1&&(
+                        <div className="premium-card rounded-[2.5rem] p-8 md:p-10 border-t-4 border-t-[#bf953f]">
+                            <div className="mb-8">
+                                <h2 className="text-2xl font-bold gold-text">Welcome</h2>
+                                <p className="text-xs text-slate-500 uppercase font-bold tracking-widest">Please enter your details to proceed</p>
+                            </div>
+                            <div className="space-y-5">
+                                <input type="text" className="w-full bg-black bg-opacity-60 border border-slate-800 rounded-2xl p-5 focus:outline-none focus:border-[#bf953f] transition-all text-white placeholder:text-slate-700 font-semibold" placeholder="Full Name" value={userDetails.name} onChange={e=>setUserDetails({...userDetails,name:e.target.value})}/>
+                                <input type="tel" className="w-full bg-black bg-opacity-60 border border-slate-800 rounded-2xl p-5 focus:outline-none focus:border-[#bf953f] transition-all text-white placeholder:text-slate-700 font-semibold" placeholder="WhatsApp Phone Number" value={userDetails.phone} onChange={e=>setUserDetails({...userDetails,phone:e.target.value})}/>
+                                <button disabled={!userDetails.name||!userDetails.phone} onClick={()=>setStep(2)} className="w-full gold-bg text-black font-black py-5 rounded-2xl shadow-2xl mt-4 text-sm uppercase tracking-widest disabled:opacity-20 transition-all hover:scale-[1.02] active:scale-95">Proceed to Giving</button>
+                            </div>
+                        </div>
+                    )}
+                    {step===2&&(
+                        <div className="premium-card rounded-[2.5rem] p-8 md:p-10 border-t-4 border-t-[#bf953f]">
+                            <h2 className="text-2xl font-bold mb-8 gold-text">Select Offering</h2>
+                            <div className="grid grid-cols-2 gap-4 mb-6">
+                                {packages.map(pkg=>(
+                                    <button key={pkg.id} onClick={()=>{setSelectedPackage(pkg);setCustomAmount("");}} className={`p-5 rounded-3xl border-2 transition-all text-left relative overflow-hidden ${selectedPackage?.id===pkg.id?'border-[#bf953f] bg-slate-900 shadow-2xl':'border-slate-800 hover:border-slate-700 bg-black bg-opacity-30'}`}>
+                                        <p className="text-[10px] text-slate-500 uppercase font-black tracking-tighter mb-1">{pkg.title}</p>
+                                        <p className="text-xl font-black gold-text leading-none">Rs. {pkg.amount}</p>
+                                        {selectedPackage?.id===pkg.id&&<div className="absolute top-2 right-2 w-2 h-2 rounded-full gold-bg animate-pulse"></div>}
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="relative mb-8">
+                                <input type="number" className="w-full bg-black bg-opacity-60 border border-slate-800 rounded-2xl p-5 pl-14 focus:outline-none focus:border-[#bf953f] transition-all text-white font-bold" placeholder="Other Amount" value={customAmount} onChange={e=>{setCustomAmount(e.target.value);setSelectedPackage(null);}}/>
+                                <span className="absolute left-5 top-1/2 -translate-y-1/2 gold-text font-black">Rs.</span>
+                            </div>
+                            <div className="flex flex-col gap-4">
+                                <button onClick={()=>setStep(3)} disabled={!selectedPackage&&!customAmount} className="w-full gold-bg text-black font-black py-5 rounded-2xl shadow-2xl disabled:opacity-30 transition-all active:scale-95 uppercase tracking-widest">Confirm Amount</button>
+                                <button onClick={()=>setStep(1)} className="text-slate-600 font-bold hover:text-white transition-all uppercase text-[10px] tracking-[0.3em]">Back to Details</button>
+                            </div>
+                        </div>
+                    )}
+                    {step===3&&(
+                        <div className="premium-card rounded-[2.5rem] p-8 border-t-4 border-t-[#bf953f]">
+                            <div className="text-center mb-8">
+                                <p className="text-[11px] uppercase text-slate-500 font-black tracking-[0.3em] mb-2">Total Contribution</p>
+                                <p className="text-5xl font-black gold-text italic tracking-tighter">Rs. {selectedPackage?selectedPackage.amount:customAmount}</p>
+                            </div>
+                            <div className="space-y-4 mb-10">
+                                <div className="bg-gradient-to-r from-emerald-800 to-[#030507] p-5 rounded-3xl border border-white border-opacity-5 relative group transition-all hover:border-emerald-500/30">
+                                    <div className="flex justify-between items-center">
+                                        <div>
+                                            <p className="text-[9px] uppercase font-black text-emerald-400 tracking-widest mb-1">Easypaisa</p>
+                                            <p className="text-2xl font-mono font-black text-white tracking-widest">03284318037</p>
+                                        </div>
+                                        <button onClick={()=>copyToClipboard('03284318037')} className="bg-black bg-opacity-40 p-3 rounded-2xl hover:bg-emerald-500 transition-all">
+                                            {copiedText==='03284318037'?<i data-lucide="check" className="w-5 h-5 text-white"></i>:<i data-lucide="copy" className="w-5 h-5 text-white"></i>}
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="bg-gradient-to-r from-red-800 to-[#030507] p-5 rounded-3xl border border-white border-opacity-5 relative group transition-all hover:border-red-500/30">
+                                    <div className="flex justify-between items-center">
+                                        <div>
+                                            <p className="text-[9px] uppercase font-black text-red-400 tracking-widest mb-1">JazzCash / Bank</p>
+                                            <p className="text-2xl font-mono font-black text-white tracking-widest">03284903801</p>
+                                        </div>
+                                        <button onClick={()=>copyToClipboard('03284903801')} className="bg-black bg-opacity-40 p-3 rounded-2xl hover:bg-red-500 transition-all">
+                                            {copiedText==='03284903801'?<i data-lucide="check" className="w-5 h-5 text-white"></i>:<i data-lucide="copy" className="w-5 h-5 text-white"></i>}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onClick={handleWhatsAppSend} className="w-full whatsapp-btn text-white font-black py-6 rounded-3xl shadow-2xl flex items-center justify-center gap-3 hover:brightness-110 active:scale-95 transition-all uppercase tracking-widest text-sm">
+                                <i data-lucide="send" className="w-5 h-5"></i>
+                                Send to TTM Church
+                            </button>
+                            <button onClick={()=>setStep(2)} className="w-full mt-6 text-[10px] text-slate-700 font-black uppercase tracking-[0.3em] hover:text-[#bf953f] transition-all">Change Offering</button>
+                        </div>
+                    )}
+                </div>
+                <footer className="mt-16 text-center max-w-sm px-6">
+                    <p className="text-slate-800 text-[9px] tracking-[0.4em] uppercase font-black leading-relaxed">Serving the Kingdom with Excellence • TTM Ministries International</p>
+                </footer>
+            </div>
+        );
+    };
+    const donateRoot = ReactDOM.createRoot(document.getElementById('root-donate'));
+    donateRoot.render(<DonateApp/>);
+</script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Lenis smooth scroll
+    const lenis = new Lenis({ duration:1.2, easing:(t)=>Math.min(1,1.001-Math.pow(2,-10*t)), smooth:true, smoothTouch:false });
+    function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    AOS.init({ once:true, duration:800, offset:100, easing:'ease-out-quart' });
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', ()=>{
+        if(window.scrollY>50) navbar.classList.add('nav-scrolled');
+        else navbar.classList.remove('nav-scrolled');
+    });
+
+    // WhatsApp Form
+    document.getElementById('whatsappForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const message = document.getElementById('message').value || "Grace and peace be unto you.";
+        const status = document.getElementById('status');
+        status.classList.remove('hidden');
+        const encodedText = encodeURIComponent(`🏛️ *TTM PREMIUM REGISTRATION*\n\n*Full Name:* ${name}\n*Contact:* ${phone}\n*Message:* ${message}`);
+        setTimeout(()=>{
+            window.open(`https://wa.me/923101492351?text=${encodedText}`, '_blank');
+            status.textContent = "Redirected Successfully.";
+            setTimeout(()=>{ status.classList.add('hidden'); }, 3000);
+        }, 1000);
+    });
+
+    // Internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+        anchor.addEventListener('click', function(e){
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) lenis.scrollTo(target);
+        });
+    });
+
+    // Tab Navigation
+    const pages = { home:'page-home', donate:'page-donate', studio:'page-studio' };
+    const tabs = document.querySelectorAll('.tab-btn');
+    const indicator = document.getElementById('tab-indicator');
+
+    function switchTab(name){
+        // Hide all pages
+        Object.values(pages).forEach(id=>{ document.getElementById(id).classList.remove('active'); });
+        // Show target
+        document.getElementById(pages[name]).classList.add('active');
+        // Update tabs
+        tabs.forEach(t=>t.classList.remove('active'));
+        const activeTab = document.getElementById('tab-'+name);
+        activeTab.classList.add('active');
+        // Move indicator
+        const tabWidth = activeTab.offsetWidth;
+        const tabLeft = activeTab.offsetLeft;
+        indicator.style.width = tabWidth+'px';
+        indicator.style.left = tabLeft+'px';
+        // Scroll to top
+        window.scrollTo(0,0);
+        // Init studio stars when switching to studio
+        if(name==='studio') initStars();
+    }
+
+    tabs.forEach(tab=>{
+        tab.addEventListener('click', ()=> switchTab(tab.dataset.page));
+    });
+
+    // Init indicator position
+    setTimeout(()=>{ switchTab('home'); }, 50);
+
+    // Studio: Starfield
+    function initStars(){
+        const container = document.getElementById('star-field');
+        if(!container) return;
+        const count = window.innerWidth>768?160:60;
+        container.innerHTML='';
+        for(let i=0;i<count;i++){
+            const star = document.createElement('div');
+            star.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()*2}px;height:${Math.random()*2}px;background:white;opacity:${Math.random()*0.6};border-radius:50%`;
+            container.appendChild(star);
+        }
+    }
+
+    // Studio: Slider
+    const slider = document.getElementById('autoSlider');
+    let sliderIndex = 0;
+    if(slider){
+        const slideCount = slider.querySelectorAll('.slide').length;
+        setInterval(()=>{
+            sliderIndex = (sliderIndex+1)%slideCount;
+            slider.style.transform = `translateX(-${sliderIndex*100}%)`;
+        }, 3000);
+    }
+
+    // Studio: Reveal observer
+    const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold:0.1 });
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    window.onresize = initStars;
+    initStars();
+</script>
+</body>
+</html>
